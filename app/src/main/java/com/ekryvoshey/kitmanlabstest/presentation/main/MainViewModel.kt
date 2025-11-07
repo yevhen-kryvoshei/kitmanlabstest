@@ -61,7 +61,6 @@ class MainViewModel @Inject constructor(
         println("MY_LOG --- getSession")
         startLoading()
         viewModelScope.launch {
-            delay(3000)
             sportRepository.getSession().collectLatest { result ->
                 println("MY_LOG --- result: $result")
                 when (result) {
